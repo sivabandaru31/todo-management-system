@@ -76,4 +76,12 @@ public class TodoServiceImpl  implements TodoService {
         Todo updatedTodo=todoRepository.save(todo);
         return modelMaper.map(updatedTodo,TodoDto.class);
     }
+
+    @Override
+    public void deleteTodo(Long id) {
+       Todo todo=  todoRepository.findById(id).orElseThrow(()-> new ResourceNotFound("Todo not founf with id"+id));
+       todoRepository.deleteById(id);
+
+
+    }
 }

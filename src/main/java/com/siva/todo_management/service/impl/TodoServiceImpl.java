@@ -84,4 +84,24 @@ public class TodoServiceImpl  implements TodoService {
 
 
     }
+
+    @Override
+    public TodoDto completeTodo(Long id) {
+
+       Todo todo= todoRepository.findById(id)
+                .orElseThrow(()-> new ResourceNotFound("todo not fount with id"+id));
+       todo.setCompleted(Boolean.TRUE);
+      Todo updatedTodo= todoRepository.save(todo);
+        return modelMaper.map(updatedTodo,TodoDto.class);
+    }
+
+    @Override
+    public TodoDto inCompleteTodo(Long id) {
+      Todo todo=  todoRepository.findById(id)
+                .orElseThrow(()-> new ResourceNotFound("Todo not found with given id"+id));
+
+        todo.setCompleted(Boolean.FALSE);
+       Todo updatedTodo= todoRepository.save(todo);
+        return modelMaper.map(updatedTodo,TodoDto.class);
+    }
 }

@@ -52,4 +52,18 @@ public class  TodoController {
         todoService.deleteTodo(todoId);
         return ResponseEntity.ok("Todo Deleted successfully");
     }
+
+    // Build complete TODO REST API
+    @PatchMapping("{id}/complete")
+    public ResponseEntity<TodoDto> completeTodo(@PathVariable("id") Long todoId){
+      TodoDto updatedTodo=  todoService.completeTodo(todoId);
+      return ResponseEntity.ok(updatedTodo);
+    }
+
+    //Build incomplete TODO REST API
+    @PatchMapping("{id}/in-complete")
+    public ResponseEntity<TodoDto> incompleteTodo(@PathVariable("id") Long todoId){
+      TodoDto updatedTodo=  todoService.inCompleteTodo(todoId);
+      return ResponseEntity.ok(updatedTodo);
+    }
 }

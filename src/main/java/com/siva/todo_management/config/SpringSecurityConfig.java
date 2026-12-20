@@ -2,6 +2,7 @@ package com.siva.todo_management.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.core.userdetails.User;
@@ -24,6 +25,7 @@ public class SpringSecurityConfig {
 
         http.csrf(csrf ->csrf.disable())
         .authorizeHttpRequests((authorize)->{
+            authorize.requestMatchers(HttpMethod.POST,"/api/**").hasRole("ADMIN");
             authorize.anyRequest().authenticated();
         }).httpBasic(Customizer.withDefaults());
 
@@ -41,7 +43,7 @@ public class SpringSecurityConfig {
 
         UserDetails admin=User.builder()
                 .username("admin")
-                .password(passwordEncoder.encode("admin"))
+                .password(passwordEncoder.encode("ADMIN"))
                 .roles("ADMIN")
                 .build();
 

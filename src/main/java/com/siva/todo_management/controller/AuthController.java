@@ -1,8 +1,10 @@
 package com.siva.todo_management.controller;
 
+import com.siva.todo_management.dto.LoginDto;
 import com.siva.todo_management.dto.RegisterDto;
 import com.siva.todo_management.service.AuthService;
 import lombok.AllArgsConstructor;
+import lombok.Setter;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
@@ -20,5 +22,12 @@ public class AuthController {
        String  response=authService.register(registerDto);
 
        return new ResponseEntity<>(response, HttpStatus.CREATED);
+    }
+
+    //Build Login REST API
+    @PostMapping("/login")
+    public ResponseEntity<String> login(@RequestBody  LoginDto loginDto){
+        String response=authService.login(loginDto);
+        return new ResponseEntity<>(response,HttpStatus.OK);
     }
 }

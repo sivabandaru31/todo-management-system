@@ -78,6 +78,9 @@ public class CustomsUserDetailsService implements UserDetailsService {
                 .map(role -> new SimpleGrantedAuthority(role.getName()))
                 .collect(Collectors.toSet());
 
+        System.out.println("Username: " + user.getUsername());
+        System.out.println("Authorities: " + authorities);
+
         return new org.springframework.security.core.userdetails.User(
                 user.getUsername(),
                 user.getPassword(),

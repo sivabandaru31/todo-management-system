@@ -1,4 +1,4 @@
-//package com.siva.todo_management.repository.security;
+package com.siva.todo_management.security;//package com.siva.todo_management.repository.security;
 //
 //import com.siva.todo_management.entity.User;
 //import com.siva.todo_management.repository.UserRepository;
@@ -39,10 +39,6 @@
 //        );
 //    }
 //}
-
-
-
-package com.siva.todo_management.repository.security;
 
 import com.siva.todo_management.entity.User;
 import com.siva.todo_management.repository.UserRepository;
@@ -88,3 +84,23 @@ public class CustomsUserDetailsService implements UserDetailsService {
         );
     }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -20,11 +20,11 @@ import java.io.IOException;
 @Component
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
-    private JwTokenProvider jwTokenProvider;
+    private JwtTokenProvider jwTokenProvider;
 
     private UserDetailsService userDetailsService;
 
-    public JwtAuthenticationFilter(JwTokenProvider jwTokenProvider, UserDetailsService userDetailsService) {
+    public JwtAuthenticationFilter(JwtTokenProvider jwTokenProvider, UserDetailsService userDetailsService) {
         this.jwTokenProvider = jwTokenProvider;
         this.userDetailsService = userDetailsService;
     }

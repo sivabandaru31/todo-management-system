@@ -6,6 +6,7 @@ import com.siva.todo_management.entity.Role;
 import com.siva.todo_management.exception.TodoAPIException;
 import com.siva.todo_management.repository.RoleRepository;
 import com.siva.todo_management.repository.UserRepository;
+import com.siva.todo_management.security.JwtTokenProvider;
 import com.siva.todo_management.service.AuthService;
 //import lombok.AllArgsConstructor;
 //import lombok.NoArgsConstructor;
@@ -34,18 +35,20 @@ public  class AuthServiceImpl implements AuthService {
     private final RoleRepository roleRepository;
     private final  PasswordEncoder passwordEncoder;
     private final AuthenticationManager authenticationManager;
+    private final JwtTokenProvider jwtTokenProvider;
 
 
     public AuthServiceImpl(
             UserRepository userRepository,
             RoleRepository roleRepository,
             PasswordEncoder passwordEncoder,
-            AuthenticationManager authenticationManager) {
+            AuthenticationManager authenticationManager, JwtTokenProvider jwtTokenProvider) {
 
         this.userRepository = userRepository;
         this.roleRepository = roleRepository;
         this.passwordEncoder = passwordEncoder;
         this.authenticationManager = authenticationManager;
+        this.jwtTokenProvider = jwtTokenProvider;
     }
 
 
@@ -92,6 +95,8 @@ public  class AuthServiceImpl implements AuthService {
 
         SecurityContextHolder.getContext().setAuthentication(authentication);
 
-        return "Use Logged in Successfully";
+
+        String token= jwtTokenProvider.generateToken(authentication);
+        return token;
     }
 }

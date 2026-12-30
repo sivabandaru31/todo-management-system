@@ -13,7 +13,7 @@ import java.security.Key;
 import java.util.Date;
 
 @Component
-public class JwTokenProvider {
+public class JwtTokenProvider {
 
     @Value("${app.jwt-secret}")
     private String jwtSecret;

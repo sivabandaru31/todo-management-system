@@ -1,5 +1,6 @@
 package com.siva.todo_management.service.impl;
 
+import com.siva.todo_management.dto.JwtAuthResponse;
 import com.siva.todo_management.dto.LoginDto;
 import com.siva.todo_management.dto.RegisterDto;
 import com.siva.todo_management.entity.Role;
@@ -20,6 +21,8 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import com.siva.todo_management.entity.User;
+
+import java.util.Optional;
 import java.util.Set;
 
 import java.util.HashSet;
@@ -73,8 +76,21 @@ public  class AuthServiceImpl implements AuthService {
         user.setEmail(registerDto.getEmail());
         user.setPassword(passwordEncoder.encode(registerDto.getPassword()));
 
-        Set<Role>  roles=new HashSet<>();
-        Role userRole= roleRepository.findByName("ROLE_USER");
+//        Set<Role>  roles=new HashSet<>();
+//        Role userRole= roleRepository.findByName("ROLE_USER");
+//        roles.add(userRole);
+//        user.setRoles(roles);
+
+        Set<Role> roles = new HashSet<>();
+
+        Role userRole = roleRepository.findByName("ROLE_USER");
+
+        if (userRole == null) {
+            userRole = new Role();
+            userRole.setName("ROLE_USER");
+            userRole = roleRepository.save(userRole);
+        }
+
         roles.add(userRole);
         user.setRoles(roles);
 
@@ -85,7 +101,7 @@ public  class AuthServiceImpl implements AuthService {
     }
 
     @Override
-    public String login(LoginDto loginDto) {
+    public JwtAuthResponse login(LoginDto loginDto) {
 
 
       Authentication authentication= authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(
@@ -97,6 +113,24 @@ public  class AuthServiceImpl implements AuthService {
 
 
         String token= jwtTokenProvider.generateToken(authentication);
-        return token;
+        Optional<User> userOptional=userRepository.findByUsernameOrEmail(loginDto.getUsernameOrEmail(),
+                loginDto.getUsernameOrEmail());
+
+
+        String role=null;
+        if(userOptional.isPresent()){
+            User loggedInUser=userOptional.get();
+           Optional<Role> optionalRole= loggedInUser.getRoles().stream().findFirst();
+
+           if(optionalRole.isPresent()){
+               Role userRole=optionalRole.get();
+               role=userRole.getName();
+           }
+        }
+
+        JwtAuthResponse jwtAuthResponse= new JwtAuthResponse();
+        jwtAuthResponse.setRole(role);
+        jwtAuthResponse.setAccessToken(token);
+        return jwtAuthResponse;
     }
 }
